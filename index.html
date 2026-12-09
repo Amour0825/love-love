@@ -25,7 +25,6 @@
       position: relative;
     }
 
-    /* Парящие сердечки */
     .hearts {
       position: fixed;
       top: 0;
@@ -75,7 +74,6 @@
       font-weight: 300;
     }
 
-    /* Кнопка */
     .open-btn {
       background: linear-gradient(135deg, #ff9eb5, #ff7a9a);
       color: white;
@@ -100,7 +98,6 @@
       transform: translateY(0);
     }
 
-    /* Котики */
     .cats-area {
       display: none;
       margin: 30px 0 20px;
@@ -145,7 +142,6 @@
       font-weight: 500;
     }
 
-    /* Открытка */
     .card-wrapper {
       display: none;
       opacity: 0;
@@ -242,7 +238,6 @@
       margin-bottom: 8px;
     }
 
-    /* Скрыть стартовый экран */
     .start-screen.hide {
       display: none;
     }
@@ -259,40 +254,31 @@
   <div class="hearts" id="hearts"></div>
 
   <div class="container">
-    <!-- Стартовый экран -->
     <div class="start-screen" id="startScreen">
       <h1>Влада & Даша</h1>
       <p class="subtitle">маленькое письмо с большой любовью</p>
       <button class="open-btn" onclick="openCard()">Открыть открытку 💌</button>
     </div>
 
-    <!-- Котики -->
     <div class="cats-area" id="catsArea">
       <!-- Чёрный кот Влада -->
       <div class="cat">
         <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <!-- Тело -->
           <ellipse cx="60" cy="75" rx="38" ry="32" fill="#2a2a2a"/>
-          <!-- Голова -->
           <circle cx="60" cy="42" r="28" fill="#2a2a2a"/>
-          <!-- Уши -->
           <path d="M35 28 L42 8 L55 28 Z" fill="#2a2a2a"/>
           <path d="M85 28 L78 8 L65 28 Z" fill="#2a2a2a"/>
           <path d="M38 26 L43 12 L52 26 Z" fill="#ff9eb5"/>
           <path d="M82 26 L77 12 L68 26 Z" fill="#ff9eb5"/>
-          <!-- Глаза -->
           <ellipse cx="48" cy="40" rx="7" ry="9" fill="#fff"/>
           <ellipse cx="72" cy="40" rx="7" ry="9" fill="#fff"/>
           <circle cx="49" cy="41" r="4" fill="#1a1a1a"/>
           <circle cx="73" cy="41" r="4" fill="#1a1a1a"/>
           <circle cx="50.5" cy="39" r="1.5" fill="#fff"/>
           <circle cx="74.5" cy="39" r="1.5" fill="#fff"/>
-          <!-- Нос -->
           <path d="M56 50 Q60 55 64 50" fill="#ff9eb5"/>
-          <!-- Рот -->
           <path d="M60 55 Q55 60 50 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
           <path d="M60 55 Q65 60 70 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
-          <!-- Хвост -->
           <path d="M95 80 Q115 60 105 45" stroke="#2a2a2a" stroke-width="10" fill="none" stroke-linecap="round"/>
         </svg>
         <div class="cat-name">Влада</div>
@@ -301,37 +287,28 @@
       <!-- Белый кот Даша -->
       <div class="cat">
         <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <!-- Тело -->
           <ellipse cx="60" cy="75" rx="38" ry="32" fill="#f8f4f0"/>
-          <!-- Голова -->
           <circle cx="60" cy="42" r="28" fill="#f8f4f0"/>
-          <!-- Уши -->
           <path d="M35 28 L42 8 L55 28 Z" fill="#f8f4f0"/>
           <path d="M85 28 L78 8 L65 28 Z" fill="#f8f4f0"/>
           <path d="M38 26 L43 12 L52 26 Z" fill="#ffb6c1"/>
           <path d="M82 26 L77 12 L68 26 Z" fill="#ffb6c1"/>
-          <!-- Глаза -->
           <ellipse cx="48" cy="40" rx="7" ry="9" fill="#fff"/>
           <ellipse cx="72" cy="40" rx="7" ry="9" fill="#fff"/>
           <circle cx="49" cy="41" r="4" fill="#5a3a45"/>
           <circle cx="73" cy="41" r="4" fill="#5a3a45"/>
           <circle cx="50.5" cy="39" r="1.5" fill="#fff"/>
           <circle cx="74.5" cy="39" r="1.5" fill="#fff"/>
-          <!-- Нос -->
           <path d="M56 50 Q60 55 64 50" fill="#ff9eb5"/>
-          <!-- Рот -->
           <path d="M60 55 Q55 60 50 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
           <path d="M60 55 Q65 60 70 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
-          <!-- Хвост -->
           <path d="M95 80 Q115 60 105 45" stroke="#f8f4f0" stroke-width="10" fill="none" stroke-linecap="round"/>
-          <!-- Лёгкая тень -->
           <ellipse cx="60" cy="105" rx="30" ry="6" fill="rgba(0,0,0,0.06)"/>
         </svg>
         <div class="cat-name">Даша</div>
       </div>
     </div>
 
-    <!-- Открытка -->
     <div class="card-wrapper" id="cardWrapper">
       <div class="card">
         <div class="type-label" id="typeLabel">Комплимент</div>
@@ -369,7 +346,7 @@
       { type: "Любовная фраза", text: "Я выбираю тебя каждый день заново. И буду выбирать всегда." },
       { type: "Любовная фраза", text: "Ты — моя самая красивая мечта, ставшая реальностью." },
       { type: "Любовная фраза", text: "Люблю тебя бесконечно и безусловно." },
-      { type: "Любовная фраза", text: "С тобой я наконец понял, что такое настоящая любовь." }
+      { type: "Любовная фраза", text: "С тобой я наконец поняла, что такое настоящая любовь." }
     ];
 
     let current = 0;
@@ -408,7 +385,6 @@
       }
     }
 
-    // Создаём парящие сердечки
     function createHearts() {
       const container = document.getElementById('hearts');
       for (let i = 0; i < 18; i++) {
