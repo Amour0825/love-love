@@ -7,32 +7,66 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
       min-height: 100vh;
-      background: #1a1216;
+      background: #160f13;
       background-image: 
-        radial-gradient(ellipse at 25% 15%, rgba(110, 50, 70, 0.18) 0%, transparent 50%),
-        radial-gradient(ellipse at 75% 85%, rgba(80, 35, 55, 0.12) 0%, transparent 50%);
+        radial-gradient(ellipse at 20% 10%, rgba(120, 55, 80, 0.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(90, 40, 65, 0.15) 0%, transparent 50%);
       font-family: 'Montserrat', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px 16px;
       color: #f0e4e9;
+      overflow-x: hidden;
+    }
+
+    /* Мягкие частицы */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(232, 196, 208, 0.35);
+      border-radius: 50%;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.3; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
     }
 
     .container {
+      position: relative;
+      z-index: 2;
       max-width: 440px;
       width: 100%;
       text-align: center;
     }
 
-    .start-screen { transition: opacity 0.5s ease, transform 0.5s ease; }
+    .start-screen {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
     .start-screen.hide {
       opacity: 0;
-      transform: scale(0.97);
+      transform: scale(0.96);
       pointer-events: none;
       position: absolute;
       width: 100%;
@@ -40,124 +74,151 @@
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       font-weight: 500;
       color: #e8c4d0;
       letter-spacing: 2px;
       margin-bottom: 6px;
+      text-shadow: 0 0 30px rgba(232, 196, 208, 0.15);
     }
 
     .subtitle {
       color: #a88a96;
       font-size: 0.95rem;
       font-weight: 300;
-      margin-bottom: 40px;
+      margin-bottom: 42px;
     }
 
     .open-btn {
       background: transparent;
       color: #e8c4d0;
       border: 1px solid rgba(232, 196, 208, 0.35);
-      padding: 15px 42px;
+      padding: 15px 44px;
       font-size: 1rem;
       border-radius: 50px;
       cursor: pointer;
       letter-spacing: 1px;
       transition: all 0.3s ease;
+      position: relative;
     }
 
     .open-btn:hover {
       background: rgba(232, 196, 208, 0.1);
+      box-shadow: 0 0 25px rgba(232, 196, 208, 0.12);
     }
 
+    /* Котики */
     .cats-area {
       display: none;
       position: relative;
-      height: 180px;
-      margin: 10px 0 28px;
+      height: 170px;
+      margin: 8px 0 28px;
       opacity: 0;
     }
 
     .cats-area.show {
       display: block;
-      animation: fadeIn 0.7s ease forwards;
+      animation: fadeIn 0.8s ease forwards;
     }
 
-    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
 
     .cat {
       position: absolute;
-      bottom: 8px;
+      bottom: 5px;
       text-align: center;
     }
 
     .cat-svg {
-      width: 125px;
-      height: 105px;
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.4));
+      width: 110px;
+      height: 100px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.45));
     }
 
     .cat-name {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 0.85rem;
       color: #c9a3b0;
+      letter-spacing: 0.5px;
     }
 
     .cat-vlada {
-      left: 6%;
-      animation: run1 7s ease-in-out infinite;
+      left: 8%;
+      animation: runVlada 6.8s ease-in-out infinite;
     }
 
     .cat-dasha {
-      right: 6%;
-      animation: run2 7s ease-in-out infinite;
+      right: 8%;
+      animation: runDasha 6.8s ease-in-out infinite;
     }
 
-    @keyframes run1 {
+    @keyframes runVlada {
       0%, 100% { transform: translateX(0) translateY(0) scaleX(1); }
-      25% { transform: translateX(55px) translateY(-16px) scaleX(1); }
-      50% { transform: translateX(100px) translateY(0) scaleX(-1); }
-      75% { transform: translateX(40px) translateY(-18px) scaleX(-1); }
+      25% { transform: translateX(48px) translateY(-14px) scaleX(1); }
+      50% { transform: translateX(95px) translateY(0) scaleX(-1); }
+      75% { transform: translateX(40px) translateY(-16px) scaleX(-1); }
     }
 
-    @keyframes run2 {
+    @keyframes runDasha {
       0%, 100% { transform: translateX(0) translateY(0) scaleX(1); }
-      25% { transform: translateX(-55px) translateY(-14px) scaleX(1); }
-      50% { transform: translateX(-100px) translateY(0) scaleX(-1); }
-      75% { transform: translateX(-35px) translateY(-20px) scaleX(-1); }
+      25% { transform: translateX(-48px) translateY(-12px) scaleX(1); }
+      50% { transform: translateX(-95px) translateY(0) scaleX(-1); }
+      75% { transform: translateX(-35px) translateY(-18px) scaleX(-1); }
     }
 
+    /* Карточка */
     .card-wrapper {
       display: none;
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(18px);
     }
 
     .card-wrapper.show {
       display: block;
-      animation: cardIn 0.6s ease 0.1s forwards;
+      animation: cardIn 0.7s ease 0.15s forwards;
     }
 
     @keyframes cardIn {
-      to { opacity: 1; transform: translateY(0); }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .card {
-      background: rgba(30, 21, 26, 0.94);
-      border: 1px solid rgba(232, 196, 208, 0.12);
+      background: rgba(28, 19, 24, 0.92);
+      border: 1px solid rgba(232, 196, 208, 0.13);
       border-radius: 18px;
       padding: 30px 22px 18px;
-      min-height: 260px;
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(232, 196, 208, 0.05);
+      min-height: 255px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 196, 208, 0.25), transparent);
     }
 
     .type-label {
       font-size: 0.68rem;
       color: #b890a0;
       text-transform: uppercase;
-      letter-spacing: 2.2px;
+      letter-spacing: 2.3px;
       margin-bottom: 12px;
     }
 
@@ -166,7 +227,7 @@
       font-size: 1.18rem;
       color: #f2e6eb;
       line-height: 1.6;
-      min-height: 115px;
+      min-height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -191,9 +252,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.2s ease;
     }
 
-    .nav-btn:disabled { opacity: 0.2; }
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.92);
+      background: rgba(232, 196, 208, 0.1);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.2;
+    }
 
     .counter {
       color: #a88a96;
@@ -203,10 +272,12 @@
     .signature {
       margin-top: 20px;
       opacity: 0;
-      transition: opacity 0.5s ease 0.3s;
+      transition: opacity 0.6s ease 0.3s;
     }
 
-    .signature.show { opacity: 1; }
+    .signature.show {
+      opacity: 1;
+    }
 
     .signature-date {
       font-family: 'Playfair Display', serif;
@@ -224,11 +295,13 @@
     @media (max-width: 420px) {
       h1 { font-size: 2rem; }
       .card-text { font-size: 1.08rem; }
-      .cat-svg { width: 110px; height: 92px; }
+      .cat-svg { width: 98px; height: 90px; }
     }
   </style>
 </head>
 <body>
+  <div class="particles" id="particles"></div>
+
   <div class="container">
     <div class="start-screen" id="startScreen">
       <h1>Влада & Даша</h1>
@@ -237,52 +310,55 @@
     </div>
 
     <div class="cats-area" id="catsArea">
-      <!-- Влада -->
+      <!-- Чёрный пиксельный кот -->
       <div class="cat cat-vlada">
-        <svg class="cat-svg" viewBox="0 0 140 120">
-          <path d="M118 68 Q148 38 135 12" stroke="#1a1a1a" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <ellipse cx="82" cy="96" rx="8" ry="11" fill="#1a1a1a"/>
-          <ellipse cx="100" cy="96" rx="8" ry="11" fill="#1a1a1a"/>
-          <ellipse cx="78" cy="70" rx="36" ry="24" fill="#222"/>
-          <ellipse cx="52" cy="93" rx="7" ry="12" fill="#1a1a1a"/>
-          <ellipse cx="65" cy="93" rx="7" ry="12" fill="#1a1a1a"/>
-          <circle cx="45" cy="46" r="23" fill="#222"/>
-          <path d="M30 34 L34 11 L45 34 Z" fill="#1a1a1a"/>
-          <path d="M60 34 L56 11 L45 34 Z" fill="#1a1a1a"/>
-          <path d="M32 32 L35 15 L43 32 Z" fill="#c9a3b0"/>
-          <path d="M58 32 L55 15 L47 32 Z" fill="#c9a3b0"/>
-          <ellipse cx="38" cy="44" rx="5" ry="6.5" fill="#f5eef1"/>
-          <ellipse cx="52" cy="44" rx="5" ry="6.5" fill="#f5eef1"/>
-          <circle cx="39" cy="45" r="3" fill="#111"/>
-          <circle cx="53" cy="45" r="3" fill="#111"/>
-          <circle cx="40" cy="43.5" r="1" fill="#fff"/>
-          <circle cx="54" cy="43.5" r="1" fill="#fff"/>
-          <path d="M42 53 Q45 57 48 53" fill="#c9a3b0"/>
+        <svg class="cat-svg" viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg">
+          <!-- Пиксельный чёрный кот -->
+          <rect x="18" y="28" width="28" height="16" fill="#1a1a1a"/>
+          <rect x="14" y="32" width="8" height="12" fill="#1a1a1a"/>
+          <rect x="42" y="32" width="8" height="12" fill="#1a1a1a"/>
+          <rect x="16" y="44" width="6" height="8" fill="#111"/>
+          <rect x="24" y="44" width="6" height="8" fill="#111"/>
+          <rect x="34" y="44" width="6" height="8" fill="#111"/>
+          <rect x="42" y="44" width="6" height="8" fill="#111"/>
+          <rect x="12" y="12" width="20" height="18" fill="#1a1a1a"/>
+          <rect x="10" y="8" width="6" height="8" fill="#1a1a1a"/>
+          <rect x="28" y="8" width="6" height="8" fill="#1a1a1a"/>
+          <rect x="12" y="10" width="4" height="5" fill="#c9a3b0"/>
+          <rect x="28" y="10" width="4" height="5" fill="#c9a3b0"/>
+          <rect x="15" y="16" width="4" height="5" fill="#f0e0e6"/>
+          <rect x="25" y="16" width="4" height="5" fill="#f0e0e6"/>
+          <rect x="16" y="17" width="2" height="3" fill="#111"/>
+          <rect x="26" y="17" width="2" height="3" fill="#111"/>
+          <rect x="20" y="22" width="4" height="3" fill="#c9a3b0"/>
+          <rect x="46" y="20" width="12" height="4" fill="#1a1a1a"/>
+          <rect x="54" y="14" width="4" height="10" fill="#1a1a1a"/>
         </svg>
         <div class="cat-name">Влада</div>
       </div>
 
-      <!-- Даша -->
+      <!-- Белый пиксельный кот -->
       <div class="cat cat-dasha">
-        <svg class="cat-svg" viewBox="0 0 140 120">
-          <path d="M22 68 Q-8 38 5 12" stroke="#e0d8d2" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <ellipse cx="40" cy="96" rx="8" ry="11" fill="#d8d0ca"/>
-          <ellipse cx="58" cy="96" rx="8" ry="11" fill="#d8d0ca"/>
-          <ellipse cx="62" cy="70" rx="36" ry="24" fill="#f4efeb"/>
-          <ellipse cx="75" cy="93" rx="7" ry="12" fill="#d8d0ca"/>
-          <ellipse cx="88" cy="93" rx="7" ry="12" fill="#d8d0ca"/>
-          <circle cx="95" cy="46" r="23" fill="#f4efeb"/>
-          <path d="M80 34 L84 11 L95 34 Z" fill="#e0d8d2"/>
-          <path d="M110 34 L106 11 L95 34 Z" fill="#e0d8d2"/>
-          <path d="M82 32 L85 15 L93 32 Z" fill="#d4a8b6"/>
-          <path d="M108 32 L105 15 L97 32 Z" fill="#d4a8b6"/>
-          <ellipse cx="88" cy="44" rx="5" ry="6.5" fill="#fff"/>
-          <ellipse cx="102" cy="44" rx="5" ry="6.5" fill="#fff"/>
-          <circle cx="89" cy="45" r="3" fill="#3a2a32"/>
-          <circle cx="103" cy="45" r="3" fill="#3a2a32"/>
-          <circle cx="90" cy="43.5" r="1" fill="#fff"/>
-          <circle cx="104" cy="43.5" r="1" fill="#fff"/>
-          <path d="M92 53 Q95 57 98 53" fill="#d4a8b6"/>
+        <svg class="cat-svg" viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="28" width="28" height="16" fill="#f0eae6"/>
+          <rect x="14" y="32" width="8" height="12" fill="#f0eae6"/>
+          <rect x="42" y="32" width="8" height="12" fill="#f0eae6"/>
+          <rect x="16" y="44" width="6" height="8" fill="#d8d0ca"/>
+          <rect x="24" y="44" width="6" height="8" fill="#d8d0ca"/>
+          <rect x="34" y="44" width="6" height="8" fill="#d8d0ca"/>
+          <rect x="42" y="44" width="6" height="8" fill="#d8d0ca"/>
+          <rect x="32" y="12" width="20" height="18" fill="#f0eae6"/>
+          <rect x="30" y="8" width="6" height="8" fill="#e8e0da"/>
+          <rect x="48" y="8" width="6" height="8" fill="#e8e0da"/>
+          <rect x="32" y="10" width="4" height="5" fill="#d4a8b6"/>
+          <rect x="48" y="10" width="4" height="5" fill="#d4a8b6"/>
+          <rect x="35" y="16" width="4" height="5" fill="#fff"/>
+          <rect x="45" y="16" width="4" height="5" fill="#fff"/>
+          <rect x="36" y="17" width="2" height="3" fill="#3a2a32"/>
+          <rect x="46" y="17" width="2" height="3" fill="#3a2a32"/>
+          <rect x="40" y="22" width="4" height="3" fill="#d4a8b6"/>
+          <rect x="6" y="20" width="12" height="4" fill="#e8e0da"/>
+          <rect x="6" y="14" width="4" height="10" fill="#e8e0da"/>
         </svg>
         <div class="cat-name">Даша</div>
       </div>
@@ -298,6 +374,7 @@
           <button class="nav-btn" id="nextBtn" onclick="changeCard(1)">→</button>
         </div>
       </div>
+
       <div class="signature" id="signature">
         <div class="signature-date">09.12.2026</div>
         <div class="signature-text">с нашим первым месяцем</div>
@@ -336,16 +413,18 @@
     function openCard() {
       document.getElementById('startScreen').classList.add('hide');
       document.getElementById('catsArea').classList.add('show');
+      
       setTimeout(() => {
         document.getElementById('cardWrapper').classList.add('show');
         document.getElementById('signature').classList.add('show');
         updateText();
-      }, 500);
+      }, 550);
     }
 
     function updateText() {
       const el = document.getElementById('cardText');
       el.style.opacity = '0';
+      
       setTimeout(() => {
         const msg = messages[current];
         document.getElementById('typeLabel').textContent = msg.type;
@@ -366,6 +445,22 @@
       current = next;
       updateText();
     }
+
+    // Частицы
+    function createParticles() {
+      const box = document.getElementById('particles');
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (14 + Math.random() * 12) + 's';
+        p.style.animationDelay = Math.random() * 10 + 's';
+        p.style.width = p.style.height = (2 + Math.random() * 2.5) + 'px';
+        box.appendChild(p);
+      }
+    }
+
+    createParticles();
   </script>
 </body>
 </html>
