@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для Даши 💕</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 40%, #ffd6e0 100%);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Парящие сердечки */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.25;
+      animation: floatHeart 12s linear infinite;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: #c45c7a;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(196, 92, 122, 0.15);
+    }
+
+    .subtitle {
+      color: #d48a9e;
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    /* Кнопка */
+    .open-btn {
+      background: linear-gradient(135deg, #ff9eb5, #ff7a9a);
+      color: white;
+      border: none;
+      padding: 18px 48px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(255, 122, 154, 0.4);
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(255, 122, 154, 0.5);
+    }
+
+    .open-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Котики */
+    .cats-area {
+      display: none;
+      margin: 30px 0 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .cats-area.show {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cat {
+      text-align: center;
+      animation: bounceIn 0.8s ease both;
+    }
+
+    .cat:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3) translateY(40px); }
+      50% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cat-svg {
+      width: 110px;
+      height: 110px;
+      filter: drop-shadow(0 8px 15px rgba(0,0,0,0.12));
+    }
+
+    .cat-name {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: #c45c7a;
+      font-weight: 500;
+    }
+
+    /* Открытка */
+    .card-wrapper {
+      display: none;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.7s ease 0.3s;
+    }
+
+    .card-wrapper.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 30px 30px;
+      box-shadow: 0 20px 50px rgba(196, 92, 122, 0.18);
+      position: relative;
+      border: 1px solid #ffe0e8;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card::before {
+      content: "💌";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+      background: white;
+      padding: 0 12px;
+    }
+
+    .card-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #5a3a45;
+      line-height: 1.6;
+      margin: 20px 0 30px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      background: #fff0f5;
+      border: 1px solid #ffc0d0;
+      color: #c45c7a;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      background: #ff9eb5;
+      color: white;
+      border-color: #ff9eb5;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .counter {
+      color: #d48a9e;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .type-label {
+      font-size: 0.8rem;
+      color: #e8a0b5;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    /* Скрыть стартовый экран */
+    .start-screen.hide {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.9rem; }
+      .card-text { font-size: 1.15rem; }
+      .cats-area { gap: 25px; }
+      .cat-svg { width: 90px; height: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <!-- Стартовый экран -->
+    <div class="start-screen" id="startScreen">
+      <h1>Влада & Даша</h1>
+      <p class="subtitle">маленькое письмо с большой любовью</p>
+      <button class="open-btn" onclick="openCard()">Открыть открытку 💌</button>
+    </div>
+
+    <!-- Котики -->
+    <div class="cats-area" id="catsArea">
+      <!-- Чёрный кот Влада -->
+      <div class="cat">
+        <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Тело -->
+          <ellipse cx="60" cy="75" rx="38" ry="32" fill="#2a2a2a"/>
+          <!-- Голова -->
+          <circle cx="60" cy="42" r="28" fill="#2a2a2a"/>
+          <!-- Уши -->
+          <path d="M35 28 L42 8 L55 28 Z" fill="#2a2a2a"/>
+          <path d="M85 28 L78 8 L65 28 Z" fill="#2a2a2a"/>
+          <path d="M38 26 L43 12 L52 26 Z" fill="#ff9eb5"/>
+          <path d="M82 26 L77 12 L68 26 Z" fill="#ff9eb5"/>
+          <!-- Глаза -->
+          <ellipse cx="48" cy="40" rx="7" ry="9" fill="#fff"/>
+          <ellipse cx="72" cy="40" rx="7" ry="9" fill="#fff"/>
+          <circle cx="49" cy="41" r="4" fill="#1a1a1a"/>
+          <circle cx="73" cy="41" r="4" fill="#1a1a1a"/>
+          <circle cx="50.5" cy="39" r="1.5" fill="#fff"/>
+          <circle cx="74.5" cy="39" r="1.5" fill="#fff"/>
+          <!-- Нос -->
+          <path d="M56 50 Q60 55 64 50" fill="#ff9eb5"/>
+          <!-- Рот -->
+          <path d="M60 55 Q55 60 50 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
+          <path d="M60 55 Q65 60 70 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
+          <!-- Хвост -->
+          <path d="M95 80 Q115 60 105 45" stroke="#2a2a2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="cat-name">Влада</div>
+      </div>
+
+      <!-- Белый кот Даша -->
+      <div class="cat">
+        <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Тело -->
+          <ellipse cx="60" cy="75" rx="38" ry="32" fill="#f8f4f0"/>
+          <!-- Голова -->
+          <circle cx="60" cy="42" r="28" fill="#f8f4f0"/>
+          <!-- Уши -->
+          <path d="M35 28 L42 8 L55 28 Z" fill="#f8f4f0"/>
+          <path d="M85 28 L78 8 L65 28 Z" fill="#f8f4f0"/>
+          <path d="M38 26 L43 12 L52 26 Z" fill="#ffb6c1"/>
+          <path d="M82 26 L77 12 L68 26 Z" fill="#ffb6c1"/>
+          <!-- Глаза -->
+          <ellipse cx="48" cy="40" rx="7" ry="9" fill="#fff"/>
+          <ellipse cx="72" cy="40" rx="7" ry="9" fill="#fff"/>
+          <circle cx="49" cy="41" r="4" fill="#5a3a45"/>
+          <circle cx="73" cy="41" r="4" fill="#5a3a45"/>
+          <circle cx="50.5" cy="39" r="1.5" fill="#fff"/>
+          <circle cx="74.5" cy="39" r="1.5" fill="#fff"/>
+          <!-- Нос -->
+          <path d="M56 50 Q60 55 64 50" fill="#ff9eb5"/>
+          <!-- Рот -->
+          <path d="M60 55 Q55 60 50 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
+          <path d="M60 55 Q65 60 70 57" stroke="#ff9eb5" stroke-width="1.5" fill="none"/>
+          <!-- Хвост -->
+          <path d="M95 80 Q115 60 105 45" stroke="#f8f4f0" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <!-- Лёгкая тень -->
+          <ellipse cx="60" cy="105" rx="30" ry="6" fill="rgba(0,0,0,0.06)"/>
+        </svg>
+        <div class="cat-name">Даша</div>
+      </div>
+    </div>
+
+    <!-- Открытка -->
+    <div class="card-wrapper" id="cardWrapper">
+      <div class="card">
+        <div class="type-label" id="typeLabel">Комплимент</div>
+        <div class="card-text" id="cardText"></div>
+        <div class="card-nav">
+          <button class="nav-btn" id="prevBtn" onclick="prevCard()">←</button>
+          <div class="counter" id="counter">1 / 20</div>
+          <button class="nav-btn" id="nextBtn" onclick="nextCard()">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      // Комплименты
+      { type: "Комплимент", text: "Даша, ты — самое нежное чудо в этом мире. Твоя улыбка способна растопить любое сердце." },
+      { type: "Комплимент", text: "В твоих глазах отражается вся красота вселенной. Смотреть на тебя — настоящее счастье." },
+      { type: "Комплимент", text: "Ты прекрасна, как первый снег и как весенний рассвет, моя Даша." },
+      { type: "Комплимент", text: "Каждый раз, глядя на тебя, я влюбляюсь заново. Ты делаешь это каждый день." },
+      { type: "Комплимент", text: "Твоя доброта и нежность делают этот мир лучше. Спасибо, что ты есть." },
+      { type: "Комплимент", text: "Даша, ты — мой самый любимый человек, мой свет и моё вдохновение." },
+      { type: "Комплимент", text: "Твои руки — самые нежные, а объятия — самые тёплые на свете." },
+      { type: "Комплимент", text: "Ты красива не только внешне, но и душой. И это делает тебя по-настоящему волшебной." },
+      { type: "Комплимент", text: "С тобой даже самый обычный день превращается в праздник." },
+      { type: "Комплимент", text: "Даша, ты — моя самая большая любовь и самое большое счастье." },
+
+      // Любовные фразы
+      { type: "Любовная фраза", text: "Я люблю тебя сильнее, чем слова могут выразить." },
+      { type: "Любовная фраза", text: "Ты — мой дом, куда я всегда хочу возвращаться." },
+      { type: "Любовная фраза", text: "Каждый день с тобой — настоящий подарок." },
+      { type: "Любовная фраза", text: "Я хочу быть рядом с тобой всегда, в любой момент жизни." },
+      { type: "Любовная фраза", text: "Ты делаешь меня лучше просто тем, что существуешь." },
+      { type: "Любовная фраза", text: "Моё сердце бьётся только для тебя, Даша." },
+      { type: "Любовная фраза", text: "Я выбираю тебя каждый день заново. И буду выбирать всегда." },
+      { type: "Любовная фраза", text: "Ты — моя самая красивая мечта, ставшая реальностью." },
+      { type: "Любовная фраза", text: "Люблю тебя бесконечно и безусловно." },
+      { type: "Любовная фраза", text: "С тобой я наконец понял, что такое настоящая любовь." }
+    ];
+
+    let current = 0;
+
+    function openCard() {
+      document.getElementById('startScreen').classList.add('hide');
+      document.getElementById('catsArea').classList.add('show');
+      
+      setTimeout(() => {
+        document.getElementById('cardWrapper').classList.add('show');
+        showMessage();
+      }, 900);
+    }
+
+    function showMessage() {
+      const msg = messages[current];
+      document.getElementById('typeLabel').textContent = msg.type;
+      document.getElementById('cardText').textContent = msg.text;
+      document.getElementById('counter').textContent = `${current + 1} / ${messages.length}`;
+      
+      document.getElementById('prevBtn').disabled = current === 0;
+      document.getElementById('nextBtn').disabled = current === messages.length - 1;
+    }
+
+    function nextCard() {
+      if (current < messages.length - 1) {
+        current++;
+        showMessage();
+      }
+    }
+
+    function prevCard() {
+      if (current > 0) {
+        current--;
+        showMessage();
+      }
+    }
+
+    // Создаём парящие сердечки
+    function createHearts() {
+      const container = document.getElementById('hearts');
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = ['💕', '💗', '💖', '🌸', '✨'][Math.floor(Math.random() * 5)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+        heart.style.animationDelay = Math.random() * 8 + 's';
+        heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+        container.appendChild(heart);
+      }
+    }
+
+    createHearts();
+  </script>
+</body>
+</html>
